@@ -31,7 +31,7 @@
 
                     {% if product.product_picture %}
                     <img
-                        src="{{ product.product_picture }}"
+                        src="{{ product.product_picture.url }}"
                         class="img-fluid mb-3"
                         alt="{{ product.product_name }}"
                         style="height: 200px; object-fit: contain;"
