@@ -1,3 +1,5 @@
+from django.shortcuts import render
+
 # Create your views here.
 
 from django.db.models import F
@@ -12,6 +14,9 @@ class BlogPostListView(ListView):
     template_name = 'blog/blogpost_list.html'
     context_object_name = 'posts'
 
+    def get_queryset(self):
+        return BlogPost.objects.filter(is_published=True)
+
 
 class BlogPostDetailView(DetailView):
     model = BlogPost
@@ -22,7 +27,7 @@ class BlogPostDetailView(DetailView):
         post = super().get_object(queryset)
 
         BlogPost.objects.filter(pk=post.pk).update(
-            views_count=post['views_count'] + 1
+            views_count=F('views_count') + 1
         )
 
         post.refresh_from_db()
