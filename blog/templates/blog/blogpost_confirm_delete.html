@@ -1,0 +1,12 @@
+
+<h1>Удаление записи</h1>
+
+<p>Вы действительно хотите удалить запись "{{ object.title }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit">Да, удалить</button>
+</form>
+
+<a href="{% url 'blog:post_list' %}">Отмена</a>

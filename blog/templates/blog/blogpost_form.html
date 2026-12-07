@@ -1,0 +1,12 @@
+
+<h1>Блоговая запись</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="{% url 'blog:post_list' %}">Отмена</a>
