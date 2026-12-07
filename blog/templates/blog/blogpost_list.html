@@ -1,24 +1,24 @@
+{% extends 'blog/base.html' %}
 
-<h1>Наш блог</h1>
+{% block title %}Список статей{% endblock %}
 
-<a href="{% url 'blog:post_create' %}">Добавить запись</a>
+{% block content %}
+
+<h1>Список статей</h1>
 
 {% for post in posts %}
-    <div>
-        <h2>{{ post.title }}</h2>
+    <h2>{{ post.title }}</h2>
 
-        {% if post.preview %}
-            <img src="{{ post.preview.url }}" width="200">
-        {% endif %}
+    {% if post.preview %}
+        <img src="{{ post.preview.url }}" alt="{{ post.title }}" width="200">
+    {% endif %}
 
-        <p>{{ post.content|truncatechars:100 }}</p>
+    <p>{{ post.content|truncatechars:100 }}</p>
+    <p>Просмотров: {{ post.views_count }}</p>
 
-        <p>Просмотры: {{ post.views_count }}</p>
-
-        <a href="{% url 'blog:post_detail' post.pk %}">
-            Читать далее
-        </a>
-    </div>
+    <a href="{% url 'blog:post_detail' post.pk %}">Подробнее</a>
 {% empty %}
-    <p>Записей пока нет.</p>
+    <p>Пока нет опубликованных статей.</p>
 {% endfor %}
+
+{% endblock %}

@@ -1,3 +1,8 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Удаление записи{% endblock %}
+
+{% block content %}
 
 <h1>Удаление записи</h1>
 
@@ -10,3 +15,9 @@
 </form>
 
 <a href="{% url 'blog:post_list' %}">Отмена</a>
+
+
+<a href="{% url 'blog:post_list' %}">Отмена</a>
+
+
+{% endblock %}

@@ -1,5 +1,8 @@
+{% extends 'blog/base.html' %}
 
-<h1>Блоговая запись</h1>
+{% block title %}Блоговая запись{% endblock %}
+
+{% block content %}
 
 <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
@@ -10,3 +13,6 @@
 </form>
 
 <a href="{% url 'blog:post_list' %}">Отмена</a>
+
+
+{% endblock %}
