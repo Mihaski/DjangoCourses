@@ -26,12 +26,28 @@ class BlogPostDetailView(DetailView):
     def get_object(self, queryset=None):
         post = super().get_object(queryset)
 
-        BlogPost.objects.filter(pk=post.pk).update(
+        # отправка сообщения, если статья достигла 100 просмотров
+        reached_100 = BlogPost.objects.filter(
+            pk=post.pk,
+            views_count=99
+        ).update(
             views_count=F('views_count') + 1
         )
 
-        post.refresh_from_db()
+        if reached_100:
+            send_mail(
+                subject='Поздравляем! 100 просмотров!',
+                message=f'Твоя статья "{post.title}" набрала 100 просмотров!',
+                from_email=None,
+                recipient_list=['твой_email@example.com'],
+                fail_silently=False,
+            )
+        else:
+            BlogPost.objects.filter(pk=post.pk).update(
+                views_count=F('views_count') + 1
+            )
 
+        post.refresh_from_db()
         return post
 
 
