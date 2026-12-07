@@ -1,8 +1,6 @@
-from django.shortcuts import render
-
 # Create your views here.
 
-
+from django.db.models import F
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
@@ -19,6 +17,17 @@ class BlogPostDetailView(DetailView):
     model = BlogPost
     template_name = 'blog/blogpost_detail.html'
     context_object_name = 'post'
+
+    def get_object(self, queryset=None):
+        post = super().get_object(queryset)
+
+        BlogPost.objects.filter(pk=post.pk).update(
+            views_count=post['views_count'] + 1
+        )
+
+        post.refresh_from_db()
+
+        return post
 
 
 class BlogPostCreateView(CreateView):
