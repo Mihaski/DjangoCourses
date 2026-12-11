@@ -26,6 +26,15 @@ class ProductForm(forms.ModelForm):
             'product_price',
         ]
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field_name, field in self.fields.items():
+            if field_name == 'product_category':
+                field.widget.attrs['class'] = 'form-select'
+            else:
+                field.widget.attrs['class'] = 'form-control'
+
     def clean_product_name(self):
         name = self.cleaned_data['product_name'].casefold()
 
@@ -49,3 +58,5 @@ class ProductForm(forms.ModelForm):
 
         if price < 0:
             raise forms.ValidationError(f'Цена не может быть отрицательной: {price}')
+
+        return price
