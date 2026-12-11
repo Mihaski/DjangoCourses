@@ -1,3 +1,4 @@
+from PIL import UnidentifiedImageError, Image
 from django import forms
 
 from catalog.models import Product
@@ -60,3 +61,40 @@ class ProductForm(forms.ModelForm):
             raise forms.ValidationError(f'Цена не может быть отрицательной: {price}')
 
         return price
+
+    def clean_product_picture(self):
+        image = self.cleaned_data.get('product_picture')
+
+        # Если изображение не загружено, пропускаем проверку.
+        if not image:
+            return image
+
+        # Проверяем размер файла (5 МБ).
+        max_size = 5 * 1024 * 1024
+
+        if image.size > max_size:
+            raise forms.ValidationError(
+                'Размер изображения не должен превышать 5 МБ.'
+            )
+
+        # Проверяем настоящий формат изображения.
+        try:
+            image.seek(0)
+
+            with Image.open(image) as img:
+                if img.format not in ('JPEG', 'PNG'):
+                    raise forms.ValidationError(
+                        'Допустимые форматы изображений: JPEG и PNG.'
+                    )
+
+                img.verify()
+
+        except (UnidentifiedImageError, OSError):
+            raise forms.ValidationError(
+                'Загруженный файл не является корректным изображением.'
+            )
+
+        finally:
+            image.seek(0)
+
+        return image
