@@ -43,3 +43,9 @@ class ProductForm(forms.ModelForm):
                 raise forms.ValidationError(f'Описание содержит запрещённое слово: {word}')
 
         return self.cleaned_data['product_describe']
+
+    def clean_price(self):
+        price = self.cleaned_data['product_price']
+
+        if price < 0:
+            raise forms.ValidationError(f'Цена не может быть отрицательной: {price}')
