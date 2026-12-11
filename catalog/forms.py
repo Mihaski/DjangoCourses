@@ -1,0 +1,45 @@
+from django import forms
+
+from catalog.models import Product
+
+
+class ProductForm(forms.ModelForm):
+    forbidden_words = [
+        'казино',
+        'криптовалюта',
+        'крипта',
+        'биржа',
+        'дешево',
+        'бесплатно',
+        'обман',
+        'полиция',
+        'радар',
+    ]
+
+    class Meta:
+        model = Product
+        fields = [
+            'product_name',
+            'product_describe',
+            'product_picture',
+            'product_category',
+            'product_price',
+        ]
+
+    def clean_product_name(self):
+        name = self.cleaned_data['product_name'].casefold()
+
+        for word in self.forbidden_words:
+            if word in name:
+                raise forms.ValidationError(f'Название содержит запрещённое слово: {word}')
+
+        return self.cleaned_data['product_name']
+
+    def clean_product_describe(self):
+        description = self.cleaned_data['product_describe'].casefold()
+
+        for word in self.forbidden_words:
+            if word in description:
+                raise forms.ValidationError(f'Описание содержит запрещённое слово: {word}')
+
+        return self.cleaned_data['product_describe']
