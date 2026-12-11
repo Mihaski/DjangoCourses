@@ -1,27 +1,38 @@
 from django.http import HttpResponse
-from django.shortcuts import render
+from django.views import View
+from django.views.generic import TemplateView, DetailView
 
 from catalog.models import Product, Contact
 
 
 # Create your views here.
+class HomeView(TemplateView):
+    template_name = 'catalog/home.html'
 
-def home(request):
-    latest_products = Product.objects.order_by('-created_at')[:5]
-    print(latest_products)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
 
-    return render(request, 'catalog/home.html', {'products': latest_products})
+        latest_products = Product.objects.order_by('-created_at')[:5]
+        print(latest_products)
+
+        context['products'] = latest_products
+
+        return context
 
 
-def contacts(request):
-    if request.method == 'POST':
+class ContactsView(View):
+    model = Contact
+
+    def get(self, request, *args, **kwargs):
+        contact = Contact.objects.get(id=1)
+        return HttpResponse(str(contact))
+
+    def post(self, request, *args, **kwargs):
         name = request.POST.get('name')
-        return HttpResponse(f"спасибо, {name}! Сообщение получено.")
+        return HttpResponse(f"Спасибо, {name}! Сообщение получено.")
 
-    return HttpResponse(f'{Contact.objects.get(id=1)}')
 
-    return render(request, 'catalog/contacts.html')
-
-def product_detail(request, product_id):
-    product = Product.objects.get(id=product_id)
-    return render(request, 'catalog/product_detail.html', {'product': product})
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'catalog/product_detail.html'
+    context_object_name = 'product'

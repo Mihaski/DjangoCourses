@@ -1,0 +1,18 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Блоговая запись{% endblock %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="{% url 'blog:post_list' %}">Отмена</a>
+
+
+{% endblock %}
