@@ -143,9 +143,19 @@
 
                     </div>
 
+                    <a href="{% url 'catalog:product_update' product.pk %}"
+                       class="btn btn-warning">
+                        Редактировать
+                    </a>
+
+                    <a href="{% url 'catalog:product_delete' product.pk %}"
+                       class="btn btn-danger">
+                        Удалить
+                    </a>
+
                     <div class="mt-4">
                         <!--                        кнопка-->
-                        <a href="{% url 'home' %}" class="btn btn-secondary">
+                        <a href="{% url 'catalog:home' %}" class="btn btn-secondary">
                             Вернуться к товарам
                         </a>
                     </div>
