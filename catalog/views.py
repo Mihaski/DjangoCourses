@@ -45,9 +45,6 @@ class ProductCreateView(CreateView):
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
 
-    def get_success_url(self):
-        return reverse('catalog:product_detail', kwargs={'pk': self.object.pk})
-
 
 class ProductUpdateView(UpdateView):
     model = Product
