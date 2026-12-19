@@ -1,14 +1,16 @@
 from django.contrib.auth import login
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.mail import send_mail
-from django.shortcuts import render
-
-# Create your views here.
-
 from django.urls import reverse_lazy
+from django.views.generic import UpdateView
 from django.views.generic.edit import CreateView
 
 from config import settings
-from .forms import CustomUserCreationForm
+from .forms import CustomUserCreationForm, ProfileUpdateForm
+from .models import CustomUser
+
+
+# Create your views here.
 
 
 class RegisterView(CreateView):
@@ -28,3 +30,13 @@ class RegisterView(CreateView):
         recipient_list = [user_email]
         from_email = settings.EMAIL_HOST_USER
         send_mail(subject, message, from_email, recipient_list)
+
+
+class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    model = CustomUser
+    form_class = ProfileUpdateForm
+    template_name = 'users/profile.html'
+    success_url = reverse_lazy('users:profile')
+
+    def get_object(self, queryset=None):
+        return self.request.user
