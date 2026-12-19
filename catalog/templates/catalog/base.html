@@ -13,17 +13,17 @@
 
 {% include 'catalog/includes/main_menu.html' %}
 
+{% if user.is_authenticated %}
+<p class="ms-5">Добро пожаловать, {{ user.username }}</p>
+{% else %}
+<p class="ms-5">Добро пожаловать на сайт! Пожалуйста, войдите или зарегистрируйтесь</p>
+{% endif %}
+
 <main>
-    {% block content %}
-
-    <a href="{% url 'catalog:product_create' %}"
-       class="btn btn-success">
-        Добавить товар
-    </a>
-
-    {% endblock %}
+    {% block content %} {% endblock %}
 </main>
 
+<!--bottom block-->
 <div class="container">
     <footer class="pt-4 my-md-5 pt-md-5 border-top">
         <div class="row">
