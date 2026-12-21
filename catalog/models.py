@@ -25,6 +25,7 @@ class Product(models.Model):
     product_price = models.FloatField(verbose_name='Цена продукта')
     created_at = models.DateField(verbose_name='Дата создания продукта')
     updated_at = models.DateField(verbose_name='Дата изменения продукта')
+    is_published = models.BooleanField(default=False, verbose_name='Признак публикации продукта')
 
     def __str__(self):
         return f'{self.product_name}'
@@ -33,6 +34,7 @@ class Product(models.Model):
         verbose_name = 'продукт'
         verbose_name_plural = 'продукты'
         ordering = ['product_name']
+        permissions = [('can_unpublish_product', 'Может отменять публикацию продукта'), ]
 
     def get_absolute_url(self):
         return reverse('catalog:product_detail', kwargs={'pk': self.pk})
