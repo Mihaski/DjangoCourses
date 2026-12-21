@@ -34,7 +34,7 @@ class Product(models.Model):
         verbose_name = 'продукт'
         verbose_name_plural = 'продукты'
         ordering = ['product_name']
-        permissions = [('can_unpublish_product', 'Может отменять публикацию продукта'), ]
+        permissions = [('can_unpublish_product', 'Can unpublish product'), ]
 
     def get_absolute_url(self):
         return reverse('catalog:product_detail', kwargs={'pk': self.pk})
