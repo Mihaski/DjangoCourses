@@ -4,6 +4,7 @@ from django.urls import reverse_lazy, reverse
 from django.views import View
 from django.views.generic import TemplateView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.views.generic.edit import _ModelFormT
 
 from catalog.forms import ProductForm
 from catalog.models import Product, Contact
@@ -47,22 +48,35 @@ class ProductCreateView(LoginRequiredMixin, CreateView):
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
 
+    def form_valid(self, form: _ModelFormT) -> HttpResponse:
+        form.instance.owner = self.request.user
+        return super().form_valid(form)
+
 
 class ProductUpdateView(LoginRequiredMixin, UpdateView):
     model = Product
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
 
+    def get_queryset(self):
+        return Product.objects.filter(owner=self.request.user)
+
     def get_success_url(self):
         return reverse('catalog:product_detail', kwargs={'pk': self.object.pk})
 
 
-class ProductDeleteView(PermissionRequiredMixin, LoginRequiredMixin, DeleteView):
+class ProductDeleteView(LoginRequiredMixin, DeleteView):
     model = Product
     template_name = 'catalog/product_confirm_delete.html'
     success_url = reverse_lazy('catalog:home')
-    permission_required = 'catalog.delete_product'
-    raise_exception = True
+
+    def get_queryset(self):
+        queryset = Product.objects.all()
+
+        if self.request.user.has_perm('catalog.delete_product'):
+            return queryset
+
+        return queryset.filter(owner=self.request.user)
 
 
 class ProductUnpublishView(LoginRequiredMixin, PermissionRequiredMixin, View):

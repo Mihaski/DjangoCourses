@@ -26,6 +26,8 @@ class Product(models.Model):
     created_at = models.DateField(verbose_name='Дата создания продукта')
     updated_at = models.DateField(verbose_name='Дата изменения продукта')
     is_published = models.BooleanField(default=False, verbose_name='Признак публикации продукта')
+    owner = models.ForeignKey('users.CustomUser', on_delete=models.CASCADE, related_name='product',
+                              verbose_name="Владелец")
 
     def __str__(self):
         return f'{self.product_name}'
