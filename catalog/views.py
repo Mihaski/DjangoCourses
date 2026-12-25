@@ -4,7 +4,6 @@ from django.urls import reverse_lazy, reverse
 from django.views import View
 from django.views.generic import TemplateView, DetailView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.views.generic.edit import _ModelFormT
 
 from catalog.forms import ProductForm
 from catalog.models import Product, Contact
@@ -48,7 +47,7 @@ class ProductCreateView(LoginRequiredMixin, CreateView):
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
 
-    def form_valid(self, form: _ModelFormT) -> HttpResponse:
+    def form_valid(self, form):
         form.instance.owner = self.request.user
         return super().form_valid(form)
 

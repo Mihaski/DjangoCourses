@@ -143,10 +143,12 @@
 
                     </div>
 
+                    {% if user == product.owner %}
                     <a href="{% url 'catalog:product_update' product.pk %}"
                        class="btn btn-warning">
                         Редактировать
                     </a>
+                    {% endif %}
 
                     {% if perms.catalog.can_unpublish_product and product.is_published %}
                     <form method="post"
@@ -158,11 +160,13 @@
                     </form>
                     {% endif %}
 
+                    {% if user == product.owner or perms.catalog.delete_product %}
                     {% if perms.catalog.delete_product %}
                     <a href="{% url 'catalog:product_delete' product.pk %}"
                        class="btn btn-danger">
                         Удалить продукт
                     </a>
+                    {% endif %}
                     {% endif %}
 
                     <div class="mt-4">
