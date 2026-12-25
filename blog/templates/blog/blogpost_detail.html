@@ -15,9 +15,13 @@
 <p>Опубликовано: {{ post.is_published }}</p>
 <p>Просмотры: {{ post.views_count }}</p>
 
+{% if perms.blog.change_blogpost %}
 <a href="{% url 'blog:post_update' post.pk %}">Редактировать</a>
+{% endif %}
 
+{% if perms.blog.delete_blogpost %}
 <a href="{% url 'blog:post_delete' post.pk %}">Удалить</a>
+{% endif %}
 
 <a href="{% url 'blog:post_list' %}">Назад к списку</a>
 {% endblock %}
